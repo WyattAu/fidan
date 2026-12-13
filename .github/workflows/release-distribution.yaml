@@ -26,6 +26,7 @@ jobs:
   build:
     name: Build ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     environment: releases
     strategy:
       fail-fast: false
@@ -80,6 +81,7 @@ jobs:
   bundle:
     name: Merge manifest
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: build
     environment: releases
     if: ${{ needs.build.result == 'success' }}
@@ -158,6 +160,7 @@ jobs:
       contents: write
     name: Publish to R2
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: bundle
     concurrency:
       group: distribution-manifest-publication
