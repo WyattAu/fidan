@@ -25,6 +25,9 @@ on:
       - "Cargo.toml"
       - "Cargo.lock"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Build and validate AI analysis toolchains

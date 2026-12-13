@@ -36,6 +36,9 @@ on:
       - "crates/fidan-mir/**"
       - "crates/fidan-runtime/**"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Build and validate LLVM toolchains

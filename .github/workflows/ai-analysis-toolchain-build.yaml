@@ -29,6 +29,7 @@ jobs:
   build-ai-analysis-toolchain:
     name: Build AI analysis toolchain (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:

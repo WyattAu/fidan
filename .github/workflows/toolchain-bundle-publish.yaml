@@ -23,6 +23,7 @@ jobs:
   bundle:
     name: Merge manifest
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment: releases
 
     steps:
@@ -107,6 +108,7 @@ jobs:
   publish:
     name: Publish to R2
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: bundle
     concurrency:
       group: distribution-manifest-publication
